@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $n\\ge0$: $\\prod_{1\\le i\\le j\\le n}\\dfrac{i+j}{i+j-1}=2^n$, and $\\prod_{1\\le i\\le j\\le n}\\dfrac{i+2j}{i+j-1}=\\prod_{j=1}^n\\dfrac{(3j)!\\,(j-1)!}{(2j)!\\,(2j-1)!}=\\prod_{k=0}^n\\dfrac{(3k)!}{(n+k)!}$. Empty products equal $1$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- A266091 product identities (source, final paragraph of Section 2):\n-- ∏_{1≤i≤j≤n} (i+j)/(i+j-1) = 2^n, and\n-- ∏_{1≤i≤j≤n} (i+2j)/(i+j-1) = ∏_{j=1}^n (3j)!(j-1)!/((2j)!(2j-1)!) = ∏_{k=0}^n (3k)!/(n+k)!\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (∏ j ∈ Finset.Icc 1 n, ∏ i ∈ Finset.Icc 1 j,\n        (((i : ℚ) + j) / ((i : ℚ) + j - 1))) = (2 : ℚ) ^ n ∧\n    (∏ j ∈ Finset.Icc 1 n, ∏ i ∈ Finset.Icc 1 j,\n        (((i : ℚ) + 2 * j) / ((i : ℚ) + j - 1)))\n      = ∏ j ∈ Finset.Icc 1 n,\n          ((Nat.factorial (3 * j) : ℚ) * (Nat.factorial (j - 1) : ℚ)\n            / ((Nat.factorial (2 * j) : ℚ) * (Nat.factorial (2 * j - 1) : ℚ))) ∧\n    (∏ j ∈ Finset.Icc 1 n,\n          ((Nat.factorial (3 * j) : ℚ) * (Nat.factorial (j - 1) : ℚ)\n            / ((Nat.factorial (2 * j) : ℚ) * (Nat.factorial (2 * j - 1) : ℚ))))\n      = ∏ k ∈ Finset.range (n + 1),\n          ((Nat.factorial (3 * k) : ℚ) / (Nat.factorial (n + k) : ℚ))\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c62d9f7eaff1054032bba4235fdefcac473f0d4e",
+  "reading": {
+    "en": {
+      "contribution": "For the first identity, for each value of the outer index the inner product over the smaller index telescopes to twice the outer index divided by the outer index, that is, to 2, giving two raised to the power of the upper limit. For the second, the inner product over the smaller index telescopes to a ratio of factorials in the outer index, and factorials cancel across the outer index to give the stated closed forms.",
+      "credit": "Product notes by Peter Bala in A266091 (the factorial product was recorded already in 2015); telescoping proofs by Haobo Ma and Wenlin Zhang.",
+      "motivation": "These are product notes made by Bala in the cross-referenced entry A266091.",
+      "statement": "For every $n\\ge0$: $\\prod_{1\\le i\\le j\\le n}\\dfrac{i+j}{i+j-1}=2^n$, and $\\prod_{1\\le i\\le j\\le n}\\dfrac{i+2j}{i+j-1}=\\prod_{j=1}^n\\dfrac{(3j)!\\,(j-1)!}{(2j)!\\,(2j-1)!}=\\prod_{k=0}^n\\dfrac{(3k)!}{(n+k)!}$. Empty products equal $1$.",
+      "title": "Telescoping product identities for A266091"
+    },
+    "zh": {
+      "contribution": "第一个恒等式中，对外层指标的每个取值，关于较小指标的内层乘积望远镜消去为外层指标的二倍除以外层指标，即 2，故得二的上限次幂。第二个中，关于较小指标的内层乘积望远镜消去为外层指标的阶乘之比，阶乘在外层指标的不同取值之间相消，即得所述闭式。",
+      "credit": "乘积注记由 Peter Bala 给出于 A266091（阶乘乘积早在 2015 年即已记录）；望远镜式证明由 Haobo Ma 与 Wenlin Zhang 完成。",
+      "motivation": "这些是 Bala 在交叉引用的条目 A266091 中给出的乘积注记。",
+      "statement": "对每个 $n\\ge0$：$\\prod_{1\\le i\\le j\\le n}\\dfrac{i+j}{i+j-1}=2^n$，且 $\\prod_{1\\le i\\le j\\le n}\\dfrac{i+2j}{i+j-1}=\\prod_{j=1}^n\\dfrac{(3j)!\\,(j-1)!}{(2j)!\\,(2j-1)!}=\\prod_{k=0}^n\\dfrac{(3k)!}{(n+k)!}$。空积取 $1$。",
+      "title": "A266091 的望远镜乘积恒等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054205-61D7-TelescopingProductIdentitiesForA266091",
+  "review_scope": {
+    "boundary_cases": "$n=0$: empty products equal 1 and $\\prod_{k=0}^0(3k)!/k!=1$. Denominators $i+j-1\\ge1$ never vanish.",
+    "correspondence": {
+      "conclusion": "$\\prod_{1\\le i\\le j\\le n}\\frac{i+j}{i+j-1}=2^n$ and $\\prod_{1\\le i\\le j\\le n}\\frac{i+2j}{i+j-1}=\\prod_{j=1}^n\\frac{(3j)!(j-1)!}{(2j)!(2j-1)!}=\\prod_{k=0}^n\\frac{(3k)!}{(n+k)!}$.",
+      "correspondence": "∏_{1≤i≤j≤n} is encoded as ∏ j ∈ Icc 1 n, ∏ i ∈ Icc 1 j, with i+j−1 computed in ℚ (never zero) and j−1, 2j−1 inside factorials only for j≥1. Both displayed chains (=2^n, and = ∏_{j}(3j)!(j−1)!/((2j)!(2j−1)!) = ∏_{k=0}^n (3k)!/(n+k)!) are stated for every n≥0 exactly as in the source; the DASASM interpretation is a cited prior theorem and correctly not targeted.",
+      "definitions": "None beyond factorials and finite products over $1\\le i\\le j\\le n$.",
+      "hypotheses": "None.",
+      "reviewer": "site-review-TSnHihKsjI8r8otAwXUI61L8aqn18lZDwobN-c8wSlM",
+      "scope": "Original curated target direct-8759e31b1589348e6d74aee3 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "For every $n\\ge0$: $\\prod_{1\\le i\\le j\\le n}\\dfrac{i+j}{i+j-1}=2^n$, and $\\prod_{1\\le i\\le j\\le n}\\dfrac{i+2j}{i+j-1}=\\prod_{j=1}^n\\dfrac{(3j)!\\,(j-1)!}{(2j)!\\,(2j-1)!}=\\prod_{k=0}^n\\dfrac{(3k)!}{(n+k)!}$. Empty products equal $1$."
+    },
+    "dependencies": "Telescoping column by column; factorial cancellation.",
+    "domains": "$n\\in\\mathbb N$; $i,j$ integers in the stated ranges; values in $\\mathbb Q$.",
+    "nonvacuity": "No hypotheses; e.g. $n=1$: $2/1=2$ and $3/1=3=3!/(2!\\,1!)=0!/1!\\cdot3!/2!$.",
+    "preparer": "site-publication-c62d9f7eaff1054032bba4235fdefcac473f0d4e",
+    "reviewer": "site-review-TSnHihKsjI8r8otAwXUI61L8aqn18lZDwobN-c8wSlM",
+    "source_sha256": "4bb6e2e8a6028f5009341494f17006074b31548d6202468219d926529b5005fa",
+    "target_digest": "75a021cf97cd47d60753251e160acf25cb1fa7b6a67155983ed35ff7f5e58702"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 312–313, 318–320",
+    "path": "README.md",
+    "prior_credit": "Product notes by Peter Bala in A266091 (the factorial product was recorded already in 2015); telescoping proofs by Haobo Ma and Wenlin Zhang.",
+    "revision": "c62d9f7eaff1054032bba4235fdefcac473f0d4e",
+    "sha256": "4bb6e2e8a6028f5009341494f17006074b31548d6202468219d926529b5005fa"
+  },
+  "source_digest": "4bb6e2e8a6028f5009341494f17006074b31548d6202468219d926529b5005fa",
+  "sources": {
+    "README.md": {
+      "sha256": "4bb6e2e8a6028f5009341494f17006074b31548d6202468219d926529b5005fa"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- A266091 product identities (source, final paragraph of Section 2):\n-- ∏_{1≤i≤j≤n} (i+j)/(i+j-1) = 2^n, and\n-- ∏_{1≤i≤j≤n} (i+2j)/(i+j-1) = ∏_{j=1}^n (3j)!(j-1)!/((2j)!(2j-1)!) = ∏_{k=0}^n (3k)!/(n+k)!\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (∏ j ∈ Finset.Icc 1 n, ∏ i ∈ Finset.Icc 1 j,\n        (((i : ℚ) + j) / ((i : ℚ) + j - 1))) = (2 : ℚ) ^ n ∧\n    (∏ j ∈ Finset.Icc 1 n, ∏ i ∈ Finset.Icc 1 j,\n        (((i : ℚ) + 2 * j) / ((i : ℚ) + j - 1)))\n      = ∏ j ∈ Finset.Icc 1 n,\n          ((Nat.factorial (3 * j) : ℚ) * (Nat.factorial (j - 1) : ℚ)\n            / ((Nat.factorial (2 * j) : ℚ) * (Nat.factorial (2 * j - 1) : ℚ))) ∧\n    (∏ j ∈ Finset.Icc 1 n,\n          ((Nat.factorial (3 * j) : ℚ) * (Nat.factorial (j - 1) : ℚ)\n            / ((Nat.factorial (2 * j) : ℚ) * (Nat.factorial (2 * j - 1) : ℚ))))\n      = ∏ k ∈ Finset.range (n + 1),\n          ((Nat.factorial (3 * k) : ℚ) / (Nat.factorial (n + k) : ℚ))\n",
+    "state": "preparing",
+    "target_digest": "75a021cf97cd47d60753251e160acf25cb1fa7b6a67155983ed35ff7f5e58702"
+  },
+  "target_id": "proposition"
+}
