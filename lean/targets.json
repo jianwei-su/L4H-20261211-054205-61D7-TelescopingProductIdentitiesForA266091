@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-054205-61D7-TelescopingProductIdentitiesForA266091",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For every $n\\ge0$: $\\prod_{1\\le i\\le j\\le n}\\dfrac{i+j}{i+j-1}=2^n$, and $\\prod_{1\\le i\\le j\\le n}\\dfrac{i+2j}{i+j-1}=\\prod_{j=1}^n\\dfrac{(3j)!\\,(j-1)!}{(2j)!\\,(2j-1)!}=\\prod_{k=0}^n\\dfrac{(3k)!}{(n+k)!}$. Empty products equal $1$.",
+          "title": "Telescoping product identities for A266091",
+          "value": "These are product notes made by Bala in the cross-referenced entry A266091.\n\nFor the first identity, for each value of the outer index the inner product over the smaller index telescopes to twice the outer index divided by the outer index, that is, to 2, giving two raised to the power of the upper limit. For the second, the inner product over the smaller index telescopes to a ratio of factorials in the outer index, and factorials cancel across the outer index to give the stated closed forms."
+        },
+        "zh": {
+          "statement": "对每个 $n\\ge0$：$\\prod_{1\\le i\\le j\\le n}\\dfrac{i+j}{i+j-1}=2^n$，且 $\\prod_{1\\le i\\le j\\le n}\\dfrac{i+2j}{i+j-1}=\\prod_{j=1}^n\\dfrac{(3j)!\\,(j-1)!}{(2j)!\\,(2j-1)!}=\\prod_{k=0}^n\\dfrac{(3k)!}{(n+k)!}$。空积取 $1$。",
+          "title": "A266091 的望远镜乘积恒等式",
+          "value": "这些是 Bala 在交叉引用的条目 A266091 中给出的乘积注记。\n\n第一个恒等式中，对外层指标的每个取值，关于较小指标的内层乘积望远镜消去为外层指标的二倍除以外层指标，即 2，故得二的上限次幂。第二个中，关于较小指标的内层乘积望远镜消去为外层指标的阶乘之比，阶乘在外层指标的不同取值之间相消，即得所述闭式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 312–313, 318–320",
+        "path": "README.md",
+        "prior_credit": "Product notes by Peter Bala in A266091 (the factorial product was recorded already in 2015); telescoping proofs by Haobo Ma and Wenlin Zhang.",
+        "revision": "c62d9f7eaff1054032bba4235fdefcac473f0d4e",
+        "sha256": "4bb6e2e8a6028f5009341494f17006074b31548d6202468219d926529b5005fa"
+      },
+      "state": "preparing",
+      "target_digest": "75a021cf97cd47d60753251e160acf25cb1fa7b6a67155983ed35ff7f5e58702"
+    }
+  }
 }
